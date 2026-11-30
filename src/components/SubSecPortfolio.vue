@@ -15,7 +15,7 @@
             <img 
               class="portfolio-image" 
               alt="Imagen Portfolio" 
-              :src="'/img/portfolio/'+item" 
+              :src="/^https?:\/\//.test(item) ? item : '/img/portfolio/'+item" 
             />
           </div>
         </div>
@@ -46,7 +46,7 @@
         </div>
         
         <!-- CTA -->
-        <div class="project-cta">
+        <div class="project-cta" v-if="data.url">
           <a :href="data.url" target="_blank" class="visit-project">
             <i class="fas fa-external-link-alt"></i>
             Visitar Proyecto

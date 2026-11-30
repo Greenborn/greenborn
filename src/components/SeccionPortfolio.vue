@@ -38,32 +38,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import SubSecPortfolio from './SubSecPortfolio.vue';
 
-const trabajos = ref([
-  {
-    id: 0,
-    titulo: "Grupo Fotográfico Centro",
-    descripcion_organizacion: `Desarrollé un Sistema de Gestión de Concursos Fotográficos para El GFC (Grupo Fotográfico Centro) que agrupa desde 
-      el año 1967 a los fotoclubes del centro este de la provincia de Buenos Aires 
-      pertenecientes a la F.A.F (Federación Argentina de Fotografía). <br><br>Las ciudades que se encuentran representadas actualmente son: Balcarce, 
-      Benito Juarez, Necochea y Olavarria. 
-      Cuenta como objetivo la promoción de la actividad fotográfica en el ámbito fotoclubista y el aprendizaje continuo.`,
-    url: "https://www.grupofotograficocentro.com/",
-    imgs: ["gfc_1.webp", "gfc_2.webp", "gfc_3.webp"],
-    tecnologias_usadas: ["PHP", "Yii", "Postgres", "Angular", "Ionic"]
-  },
-  {
-    id: 1,
-    titulo: "Buscador e Histórico de Precios",
-    descripcion_organizacion: `Desarrollé un sistema de control de scrapers para la obtención de precios de diversas fuentes, registrando
-      datos de más de 40 comercios realizando seguimiento de más de 30mil precios de diversos tipos de artículos, implementé una
-      la funcionalidad de busqueda de precios y la posibilidad de visualizar su evolución a lo largo del tiempo.`,
-    url: "https://precios.greenborn.com.ar/",
-    imgs: ["precios_1.webp", "precios_2.webp", "precios_3.webp"],
-    tecnologias_usadas: ["NodeJS", "Express", "MariaDB", "Vue", "Bootstrap", "Python", "Selenium", "Código Abierto"]
-  },
+// Proyectos locales (sin publicación en SGI). Los publicados en SGI se agregan desde la API.
+const trabajosLocales = [
   {
     id: 2,
     titulo: "Instancia propia de Redmine",
@@ -107,7 +86,53 @@ const trabajos = ref([
     imgs: ["chat_1.webp"],
     tecnologias_usadas: ["WebSocket", "Node.js", "Vue.js"]
   }
-])
+]
+
+// Fuente remota: proyectos publicados en la web desde SGI (sgi-backend, /api/public/proyectos).
+// Si la API no responde, solo se muestran los proyectos locales.
+const URL_PROYECTOS_API = import.meta.env.VITE_SGI_API_URL
+  ? `${import.meta.env.VITE_SGI_API_URL}/api/public/proyectos`
+  : null
+
+const trabajos = ref([...trabajosLocales])
+
+// La descripción llega como texto plano: se escapa antes de convertir los saltos de línea.
+function descripcionHtml(texto) {
+  const escapado = String(texto || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+  return escapado.replace(/\r?\n/g, '<br>')
+}
+
+function desdeApi(proyecto) {
+  const mini = [...(proyecto.imagen_miniaturas || [])].sort((a, b) => a.w - b.w)
+  const imagen = mini.find((m) => m.w >= 640)?.url || mini[mini.length - 1]?.url || proyecto.imagen_url
+  return {
+    id: proyecto.slug,
+    titulo: proyecto.nombre,
+    descripcion_organizacion: descripcionHtml(proyecto.descripcion_publica),
+    url: proyecto.url_sitio || null,
+    imgs: imagen ? [imagen] : [],
+    tecnologias_usadas: [],
+  }
+}
+
+onMounted(async () => {
+  if (!URL_PROYECTOS_API) return
+  try {
+    const res = await fetch(URL_PROYECTOS_API)
+    if (!res.ok) return
+    const json = await res.json()
+    if (!json.status || !Array.isArray(json.data)) return
+    const remotos = json.data.map(desdeApi)
+    trabajos.value = [...trabajosLocales, ...remotos]
+  } catch (err) {
+    // Sin red o API caída: se mantienen los proyectos locales.
+  }
+})
 </script>
 
 <style scoped>
