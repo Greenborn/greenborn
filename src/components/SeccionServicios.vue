@@ -50,8 +50,8 @@ const listado_servicios = ref([
   { 
     "id": 1,
     "slug": "desarrollo_apps",
-    "name": "Desarrollo de APP's Móviles", 
-    "description": "Programamos la APP que necesita, para luego poder exportarla a plataformas Android e IOs, utilizamos Frameworks híbridos como Ionic y React Native.", 
+    "name": "Desarrollo de Aplicaciones", 
+    "description": "Desarrollamos aplicaciones multiplataforma, utilizables tanto desde la computadora como desde el móvil. Hacemos desarrollo PWA (aplicaciones web progresivas), que se pueden instalar en el dispositivo.", 
     "order": 10, 
     "img_src": IconN1 
   }, 
@@ -101,8 +101,8 @@ const listado_servicios = ref([
   }
 ])
 
-// Fuente remota (sgi-backend, /api/public/servicios). Solo actualiza nombre y descripción
-// de las tarjetas locales (iconos y orden quedan en el sitio). Si la API no responde,
+// Fuente remota (sgi-backend, /api/public/servicios). Actualiza nombre, descripción,
+// icono y color de las tarjetas locales (el orden queda en el sitio). Si la API no responde,
 // se muestra el listado local tal cual.
 const URL_SERVICIOS_API = import.meta.env.VITE_SGI_API_URL
   ? `${import.meta.env.VITE_SGI_API_URL}/api/public/servicios`
@@ -125,6 +125,7 @@ onMounted(async () => {
         name: remoto.nombre || servicio.name,
         description: remoto.descripcion || servicio.description,
         img_src: remoto.icono_path || servicio.img_src,
+        color: remoto.color || servicio.color,
       }
     })
   } catch (err) {

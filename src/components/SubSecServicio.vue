@@ -2,6 +2,7 @@
   <article
     ref="card"
     class="service-card"
+    :style="data.color ? { '--service-color': data.color } : null"
     @mousemove="handleMouseMove"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
@@ -75,6 +76,8 @@ onUnmounted(() => clearTimeout(leaveTimer))
 
 <style scoped>
 .service-card {
+  /* Color de resaltado definido en sgi; sin él se usa el verde de marca. */
+  --highlight: var(--service-color, var(--primary-green));
   height: 100%;
   perspective: 900px;
 }
@@ -87,7 +90,7 @@ onUnmounted(() => clearTimeout(leaveTimer))
   min-height: 22rem;
   padding: 2rem;
   overflow: hidden;
-  border: 1px solid var(--border-light);
+  border: 1px solid color-mix(in srgb, var(--highlight) 35%, transparent);
   border-radius: var(--r-lg);
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
@@ -106,15 +109,15 @@ onUnmounted(() => clearTimeout(leaveTimer))
   width: 16rem;
   height: 16rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 212, 170, 0.16) 0%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--highlight) 16%, transparent) 0%, transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-medium);
   pointer-events: none;
 }
 
 .service-card:hover .card-inner {
-  border-color: var(--border-green);
-  box-shadow: var(--shadow-hover), var(--ring-green);
+  border-color: var(--highlight);
+  box-shadow: var(--shadow-hover), 0 0 0 1px color-mix(in srgb, var(--highlight) 30%, transparent);
 }
 
 .service-card:hover .card-glow {
@@ -127,15 +130,15 @@ onUnmounted(() => clearTimeout(leaveTimer))
   width: 56px;
   height: 56px;
   margin-bottom: var(--sp-4);
-  border: 1px solid var(--border-green);
+  border: 1px solid color-mix(in srgb, var(--highlight) 35%, transparent);
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, rgba(0, 212, 170, 0.18) 0%, rgba(0, 184, 148, 0.06) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--highlight) 18%, transparent) 0%, color-mix(in srgb, var(--highlight) 6%, transparent) 100%);
   transition: transform var(--transition-medium), border-color var(--transition-medium);
 }
 
 .service-card:hover .service-icon {
   transform: translateZ(20px) scale(1.05);
-  border-color: var(--primary-green);
+  border-color: var(--highlight);
 }
 
 .icon-image {
@@ -166,7 +169,7 @@ onUnmounted(() => clearTimeout(leaveTimer))
   align-items: center;
   gap: 0.45rem;
   align-self: flex-start;
-  color: var(--primary-green);
+  color: var(--highlight);
   font-size: var(--fs-xs);
   font-weight: 650;
   letter-spacing: 0.1em;
@@ -176,7 +179,7 @@ onUnmounted(() => clearTimeout(leaveTimer))
 
 .service-link:hover {
   gap: 0.75rem;
-  color: var(--accent-green);
+  color: color-mix(in srgb, var(--highlight) 70%, white);
 }
 
 @media (max-width: 768px) {

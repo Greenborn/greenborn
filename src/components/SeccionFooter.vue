@@ -12,7 +12,7 @@
         </div>
         <p class="footer-description">
           Desarrollamos soluciones de software libre que transforman ideas en realidad digital.
-          Especialistas en desarrollo web, aplicaciones móviles y soluciones personalizadas.
+          Especialistas en desarrollo web, aplicaciones multiplataforma y soluciones personalizadas.
         </p>
       </div>
 
