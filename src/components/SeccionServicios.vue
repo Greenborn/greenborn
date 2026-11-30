@@ -37,7 +37,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import SubSecServicio from './SubSecServicio.vue';
 
 import IconN1 from '/img/icon1.svg'
@@ -48,35 +48,40 @@ import IconN5 from '/img/icon5.svg'
 
 const listado_servicios = ref([
   { 
-    "id": 1, 
+    "id": 1,
+    "slug": "desarrollo_apps",
     "name": "Desarrollo de APP's Móviles", 
     "description": "Programamos la APP que necesita, para luego poder exportarla a plataformas Android e IOs, utilizamos Frameworks híbridos como Ionic y React Native.", 
     "order": 10, 
     "img_src": IconN1 
   }, 
   { 
-    "id": 2, 
+    "id": 2,
+    "slug": "web_scraping",
     "name": "Web Scraping", 
     "description": "Descargamos información de sitios públicos de su elección para que Ud. pueda disponer de dicha información ya sea en formatos .CSV, Hoja de Cálculo, Base de datos u otros a determinar.", 
     "order": 20, 
     "img_src": IconN2 
   }, 
   { 
-    "id": 3, 
+    "id": 3,
+    "slug": "migracion_web",
     "name": "Migración Web", 
     "description": "Migramos el contenido de su actual página web, sin importar en que CMS esté desarrollada o otro CMS de su elección, nueva APP Móvil o de Escritorio.", 
     "order": 30, 
     "img_src": IconN3 
   }, 
   { 
-    "id": 4, 
+    "id": 4,
+    "slug": "solucion_errores",
     "name": "Solución de Errores", 
     "description": "Resolvemos aquellos errores que pudieran estar presentes en el código de su APP o que se deban a defectos de configuración de su servidor.", 
     "order": 40, 
     "img_src": IconN4 
   }, 
   { 
-    "id": 5, 
+    "id": 5,
+    "slug": "web_hosting",
     "name": "Alojamiento Web", 
     "description": "El Web Hosting más conveniente.", 
     "order": 50, 
@@ -95,6 +100,36 @@ const listado_servicios = ref([
     "oculto": true
   }
 ])
+
+// Fuente remota (sgi-backend, /api/public/servicios). Solo actualiza nombre y descripción
+// de las tarjetas locales (iconos y orden quedan en el sitio). Si la API no responde,
+// se muestra el listado local tal cual.
+const URL_SERVICIOS_API = import.meta.env.VITE_SGI_API_URL
+  ? `${import.meta.env.VITE_SGI_API_URL}/api/public/servicios`
+  : null
+
+onMounted(async () => {
+  if (!URL_SERVICIOS_API) return
+  try {
+    const res = await fetch(URL_SERVICIOS_API)
+    if (!res.ok) return
+    const json = await res.json()
+    if (!json.status || !Array.isArray(json.data) || json.data.length === 0) return
+
+    const porSlug = new Map(json.data.map((s) => [s.slug, s]))
+    listado_servicios.value = listado_servicios.value.map((servicio) => {
+      const remoto = porSlug.get(servicio.slug)
+      if (!remoto) return servicio
+      return {
+        ...servicio,
+        name: remoto.nombre || servicio.name,
+        description: remoto.descripcion || servicio.description,
+      }
+    })
+  } catch (err) {
+    // Sin red o API caída: se mantiene el listado local.
+  }
+})
 </script>
 
 <style scoped>
