@@ -3,22 +3,16 @@ set -euo pipefail
 
 # ──────────────────────────────────────────────
 # deploy-update.sh
-# 1. Sube la versión de package.json (+0.0.1) y la commitea.
-# 2. Compila el frontend (npm run build).
-# 3. Respalda el dist remoto y sincroniza dist/ en el servidor.
+# Siempre:
+#   1. Local: bump de versión en package.json (+0.0.1), commit y push.
+#   2. Servidor: git pull de la rama y npm run build en /var/www/greenborn.com.ar.
 # Credenciales: deploy/deploy.credentials (ignorado por git).
-#
-# Uso: ./deploy-update.sh [--push] [--no-bump] [--dry-run]
-#   --push      hace git push de la rama actual tras el commit del bump
-#   --no-bump   no modifica la versión (útil para reintentar un deploy)
-#   --dry-run   muestra qué haría el rsync sin transferir nada
 # ──────────────────────────────────────────────
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CREDS_FILE="$SCRIPT_DIR/deploy/deploy.credentials"
 PKG_FILE="$SCRIPT_DIR/package.json"
 
-# ─── Colores ───────────────────────────────────
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -29,124 +23,112 @@ info()  { echo -e "${CYAN}[INFO]${NC}  $*"; }
 ok()    { echo -e "${GREEN}[OK]${NC}    $*"; }
 warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*" >&2; }
+die()   { error "$*"; exit 1; }
 
-# ─── Opciones ──────────────────────────────────
-DO_PUSH=false
-DO_BUMP=true
-DRY_RUN=false
-for arg in "$@"; do
-  case "$arg" in
-    --push)     DO_PUSH=true ;;
-    --no-bump)  DO_BUMP=false ;;
-    --dry-run)  DRY_RUN=true ;;
-    -h|--help)  sed -n '3,14p' "$0"; exit 0 ;;
-    *) error "Argumento desconocido: $arg"; exit 1 ;;
-  esac
-done
+[[ $# -eq 0 ]] || { [[ "$1" == "-h" || "$1" == "--help" ]] && { sed -n '3,9p' "$0"; exit 0; }; die "Este script no recibe argumentos"; }
 
 # ─── Credenciales ──────────────────────────────
-if [[ ! -f "$CREDS_FILE" ]]; then
-  error "No existe $CREDS_FILE"
-  exit 1
-fi
+[[ -f "$CREDS_FILE" ]] || die "No existe $CREDS_FILE"
 # shellcheck source=/dev/null
 source "$CREDS_FILE"
-: "${SSH_HOST:?Falta SSH_HOST en deploy.credentials}"
-: "${SSH_PORT:?Falta SSH_PORT en deploy.credentials}"
-: "${SSH_USER:?Falta SSH_USER en deploy.credentials}"
-: "${SSH_PASSWORD:?Falta SSH_PASSWORD en deploy.credentials}"
-: "${REMOTE_PATH:?Falta REMOTE_PATH en deploy.credentials}"
+: "${SSH_HOST:?Falta SSH_HOST}"
+: "${SSH_PORT:?Falta SSH_PORT}"
+: "${SSH_USER:?Falta SSH_USER}"
+: "${SSH_PASSWORD:?Falta SSH_PASSWORD}"
+: "${REMOTE_PATH:?Falta REMOTE_PATH}"
+GIT_BRANCH="${GIT_BRANCH:-master}"
 
-REMOTE_DIST="$REMOTE_PATH/dist"
-SSH_OPTS=(-p "$SSH_PORT" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30)
-export SSHPASS="$SSH_PASSWORD"
-
-for cmd in node npm rsync sshpass git; do
-  command -v "$cmd" >/dev/null 2>&1 || { error "Falta el comando: $cmd"; exit 1; }
+for cmd in node git sshpass ssh; do
+  command -v "$cmd" >/dev/null 2>&1 || die "Falta el comando: $cmd"
 done
 
+export SSHPASS="$SSH_PASSWORD"
+SSH_OPTS=(-p "$SSH_PORT" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30)
 remote() { sshpass -e ssh "${SSH_OPTS[@]}" "$SSH_USER@$SSH_HOST" "$@"; }
 
 cd "$SCRIPT_DIR"
 
-# ─── 1. Bump de versión (+0.0.1) ───────────────
-if $DO_BUMP; then
-  info "Subiendo versión (+0.0.1) en package.json..."
-  NEW_VERSION=$(node -e '
-    const fs = require("fs");
-    const f = process.argv[1];
-    const p = JSON.parse(fs.readFileSync(f, "utf8"));
-    const v = p.version.split(".");
-    v[2] = String(Number(v[2]) + 1);
-    p.version = v.join(".");
-    fs.writeFileSync(f, JSON.stringify(p, null, 2) + "\n");
-    console.log(p.version);
-  ' "$PKG_FILE")
-  ok "Nueva versión: $NEW_VERSION"
+# ─── 1. Local: bump + commit + push ────────────
+CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+[[ "$CURRENT_BRANCH" == "$GIT_BRANCH" ]] || die "Estás en '$CURRENT_BRANCH', el deploy requiere '$GIT_BRANCH'"
 
-  git add package.json
-  if git diff --cached --quiet; then
-    warn "package.json no cambió; se omite el commit"
-  else
-    git commit -m "chore: bump versión a $NEW_VERSION" -- package.json >/dev/null
-    ok "Bump commiteado"
-    if $DO_PUSH; then
-      git push origin "$(git rev-parse --abbrev-ref HEAD)"
-      ok "Bump pusheado"
-    else
-      warn "Bump no pusheado (usa --push para pushear)"
-    fi
-  fi
-else
-  NEW_VERSION=$(node -p 'require(process.argv[1]).version' "$PKG_FILE")
-  info "Sin bump. Versión actual: $NEW_VERSION"
+info "Subiendo versión (+0.0.1) en package.json..."
+NEW_VERSION=$(node -e '
+  const fs = require("fs");
+  const f = process.argv[1];
+  const p = JSON.parse(fs.readFileSync(f, "utf8"));
+  const v = p.version.split(".");
+  v[2] = String(Number(v[2]) + 1);
+  p.version = v.join(".");
+  fs.writeFileSync(f, JSON.stringify(p, null, 2) + "\n");
+  console.log(p.version);
+' "$PKG_FILE")
+ok "Nueva versión: $NEW_VERSION"
+
+git add package.json
+git commit -m "chore: bump versión a $NEW_VERSION" -- package.json >/dev/null
+ok "Bump commiteado"
+
+info "Pusheando a origin/$GIT_BRANCH..."
+git push origin "$GIT_BRANCH" || die "El push falló; no se despliega"
+ok "Push OK"
+
+if [[ -n "$(git status --porcelain --untracked-files=no | grep -v '^ M package.json$' || true)" ]]; then
+  warn "Hay cambios locales sin commitear que NO se desplegarán (el server usa lo pusheado):"
+  git status --porcelain --untracked-files=no | grep -v '^ M package.json$' | sed 's/^/        /'
 fi
 
-# ─── 2. Build ──────────────────────────────────
-info "Compilando frontend (npm run build)..."
+# ─── 2. Servidor: pull + build ─────────────────
+info "Conectando a $SSH_HOST:$SSH_PORT y desplegando en $REMOTE_PATH..."
+remote bash -s -- "$REMOTE_PATH" "$GIT_BRANCH" "$NEW_VERSION" <<'REMOTE_EOF'
+set -euo pipefail
+REMOTE_PATH="$1"; GIT_BRANCH="$2"; NEW_VERSION="$3"
+cd "$REMOTE_PATH"
+
+echo "[remoto] Estado git antes del pull:"
+git status -sb | head -20
+
+# Cambios locales en el server (ej. .env) se guardan y se reaplican tras el pull
+STASHED=false
+if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+  echo "[remoto] Cambios locales tracked detectados; se guardan con git stash"
+  git stash push -m "deploy-auto $(date +%Y%m%d-%H%M%S)"
+  STASHED=true
+fi
+
+git fetch origin
+git checkout "$GIT_BRANCH"
+git pull --ff-only origin "$GIT_BRANCH"
+echo "[remoto] HEAD: $(git log --oneline -1)"
+
+if $STASHED; then
+  if git stash pop; then
+    echo "[remoto] Cambios locales reaplicados"
+  else
+    echo "[remoto] ATENCIÓN: conflicto al reaplicar el stash; revisar con git status / git stash list" >&2
+    exit 1
+  fi
+fi
+
+echo "[remoto] Instalando dependencias (npm ci, respeta package-lock.json)..."
+npm ci --no-audit --no-fund
+
+echo "[remoto] Build..."
 npm run build
-[[ -d "$SCRIPT_DIR/dist" ]] || { error "No se generó dist/"; exit 1; }
-ok "Build generado en dist/"
 
-# ─── 3. Verificar conexión y ruta remota ───────
-info "Verificando conexión SSH a $SSH_HOST:$SSH_PORT..."
-remote "test -d '$REMOTE_PATH'" || { error "No existe $REMOTE_PATH en el servidor"; exit 1; }
-ok "Conexión OK y ruta encontrada"
+echo "[remoto] Build OK. Versión desplegada: $NEW_VERSION"
+REMOTE_EOF
+ok "Pull y build en el servidor OK"
 
-# ─── 4. Respaldo del dist remoto ───────────────
-TS=$(date +%Y%m%d-%H%M%S)
-BACKUP_DIR="$REMOTE_PATH/dist.prev-$TS"
-if $DRY_RUN; then
-  info "[dry-run] Se respaldaría dist en $BACKUP_DIR"
+# ─── 3. Healthcheck ────────────────────────────
+CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://greenborn.com.ar/" || echo "000")
+if [[ "$CODE" == "200" ]]; then
+  ok "greenborn.com.ar responde HTTP 200"
 else
-  info "Respaldando dist remoto en $BACKUP_DIR..."
-  remote "if [ -d '$REMOTE_DIST' ]; then cp -a '$REMOTE_DIST' '$BACKUP_DIR'; else mkdir -p '$REMOTE_DIST'; fi"
-  ok "Respaldo listo"
-fi
-
-# ─── 5. Sincronizar dist ───────────────────────
-info "Sincronizando dist/ → $REMOTE_DIST ..."
-RSYNC_OPTS=(-avz --delete -e "sshpass -e ssh ${SSH_OPTS[*]}")
-$DRY_RUN && RSYNC_OPTS+=(--dry-run)
-rsync "${RSYNC_OPTS[@]}" "$SCRIPT_DIR/dist/" "$SSH_USER@$SSH_HOST:$REMOTE_DIST/"
-$DRY_RUN || ok "dist sincronizado"
-
-# ─── 6. Healthcheck ────────────────────────────
-if ! $DRY_RUN; then
-  info "Verificando sitio..."
-  CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://greenborn.com.ar/" || echo "000")
-  if [[ "$CODE" == "200" ]]; then
-    ok "greenborn.com.ar responde HTTP 200"
-  else
-    warn "greenborn.com.ar respondió HTTP $CODE (se esperaba 200)"
-  fi
+  warn "greenborn.com.ar respondió HTTP $CODE (se esperaba 200)"
 fi
 
 echo ""
 echo -e "${GREEN}══════════════════════════════════════════════${NC}"
 echo -e "${GREEN}  DEPLOY COMPLETADO — versión $NEW_VERSION${NC}"
 echo -e "${GREEN}══════════════════════════════════════════════${NC}"
-echo "  Servidor:  $SSH_HOST:$SSH_PORT"
-echo "  Ruta:      $REMOTE_DIST"
-echo "  Respaldo:  $BACKUP_DIR"
-echo "  Rollback:  ssh ... 'rm -rf $REMOTE_DIST && mv $BACKUP_DIR $REMOTE_DIST'"

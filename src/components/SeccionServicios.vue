@@ -124,6 +124,7 @@ onMounted(async () => {
         ...servicio,
         name: remoto.nombre || servicio.name,
         description: remoto.descripcion || servicio.description,
+        img_src: remoto.icono_path || servicio.img_src,
       }
     })
   } catch (err) {
