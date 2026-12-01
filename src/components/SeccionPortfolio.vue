@@ -40,6 +40,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import SubSecPortfolio from './SubSecPortfolio.vue';
+import { sgiUrl } from '../config/sgi.js';
 
 // Proyectos locales (sin publicación en SGI). Los publicados en SGI se agregan desde la API.
 const trabajosLocales = [
@@ -90,9 +91,7 @@ const trabajosLocales = [
 
 // Fuente remota: proyectos publicados en la web desde SGI (sgi-backend, /api/public/proyectos).
 // Si la API no responde, solo se muestran los proyectos locales.
-const URL_PROYECTOS_API = import.meta.env.VITE_SGI_API_URL
-  ? `${import.meta.env.VITE_SGI_API_URL}/api/public/proyectos`
-  : null
+const URL_PROYECTOS_API = sgiUrl('/api/public/proyectos')
 
 const trabajos = ref([...trabajosLocales])
 

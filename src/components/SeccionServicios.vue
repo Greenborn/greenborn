@@ -39,6 +39,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import SubSecServicio from './SubSecServicio.vue';
+import { sgiUrl } from '../config/sgi.js';
 
 import IconN1 from '/img/icon1.svg'
 import IconN2 from '/img/icon2.svg'
@@ -104,9 +105,7 @@ const listado_servicios = ref([
 // Fuente remota (sgi-backend, /api/public/servicios). Actualiza nombre, descripción,
 // icono y color de las tarjetas locales (el orden queda en el sitio). Si la API no responde,
 // se muestra el listado local tal cual.
-const URL_SERVICIOS_API = import.meta.env.VITE_SGI_API_URL
-  ? `${import.meta.env.VITE_SGI_API_URL}/api/public/servicios`
-  : null
+const URL_SERVICIOS_API = sgiUrl('/api/public/servicios')
 
 onMounted(async () => {
   if (!URL_SERVICIOS_API) return
