@@ -11,15 +11,6 @@
   y la entrada "Proyecto propio" en components/genericos/MenuLateralFlotante.vue.
   <SeccionProyectoPropio />
 -->
-<!--
-  SECCIÓN PORTFOLIO OCULTA (temporalmente)
-  Se comentó el componente para que no se muestre en la página. El archivo
-  components/SeccionPortfolio.vue NO fue eliminado.
-  Para volver a mostrarla: descomentar esta línea, el import de abajo,
-  y la entrada "Portfolio" en components/genericos/MenuLateralFlotante.vue
-  y el botón "Ver Portfolio" en components/SeccionHeader.vue.
-  <SeccionPortfolio />
--->
 <SeccionDemos />
 <SeccionTecnologias />
 <SeccionComponentes />
@@ -47,8 +38,6 @@ import SeccionHeader from './components/SeccionHeader.vue'
 import SeccionDemos from './components/SeccionDemos.vue'
 import SeccionTecnologias from './components/SeccionTecnologias.vue'
 import SeccionComponentes from './components/SeccionComponentes.vue'
-// Oculto temporalmente (ver comentario en el template):
-// import SeccionPortfolio from './components/SeccionPortfolio.vue'
 import SeccionContacto from './components/SeccionContacto.vue'
 import SeccionFooter from './components/SeccionFooter.vue'
 import SeccionServicios from './components/SeccionServicios.vue'

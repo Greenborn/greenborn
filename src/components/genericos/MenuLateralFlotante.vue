@@ -79,9 +79,6 @@ const enlaces = ref([
   { label: 'Metodología', active: false, section_id: "seccion-metodologia", element: null },
   // Proyecto propio oculto temporalmente (la sección está comentada en App.vue).
   // { label: 'Proyecto propio', active: false, section_id: "seccion-proyecto-propio", element: null },
-  // Portfolio oculto temporalmente (la sección está comentada en App.vue).
-  // Si no se quita, al hacer scroll se accede a element.offsetTop con element null.
-  // { label: 'Portfolio', active: false, section_id: "seccion-portfolio", element: null },
   { label: 'Demos y Experiencia', active: false, section_id: "seccion-demos", element: null },
   { label: 'Tecnologías', active: false, section_id: "seccion-tecnologias", element: null },
   { label: 'Componentes', active: false, section_id: "seccion-componentes", element: null },
@@ -96,7 +93,6 @@ function getIconForSection(sectionId) {
     'seccion-servicios': 'fas fa-cogs',
     'seccion-metodologia': 'fas fa-tasks',
     'seccion-proyecto-propio': 'fas fa-lightbulb',
-    'seccion-portfolio': 'fas fa-briefcase',
     'seccion-demos': 'fas fa-gamepad',
     'seccion-tecnologias': 'fas fa-code',
     'seccion-componentes': 'fas fa-cubes',

@@ -38,11 +38,6 @@
               <a href="#seccion-contacto" class="btn-modern btn-ghost btn-lg">
                 Conversemos
               </a>
-<!-- Botón "Ver Portfolio" oculto temporalmente (sección Portfolio comentada en App.vue)
-              <a href="#seccion-portfolio" class="btn-modern btn-ghost btn-lg">
-                Ver Portfolio
-              </a>
--->
             </div>
           </div>
         </div>

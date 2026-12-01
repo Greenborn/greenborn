@@ -9,9 +9,9 @@
     </div>
 
     <div class="juegos-grid">
-      <article v-for="item in items" :key="item.url" class="juego-card">
+      <article v-for="item in items" :key="item.id" class="juego-card">
         <a :href="item.url" class="juego-imagen" tabindex="-1" aria-hidden="true">
-          <img :src="item.imagen" alt="" width="1920" height="919" loading="lazy">
+          <img v-if="item.imagen" :src="item.imagen" alt="" width="1920" height="919" loading="lazy">
         </a>
         <div class="juego-cuerpo">
           <h3 class="juego-nombre">{{ item.nombre }}</h3>
@@ -28,32 +28,57 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
+import { sgiUrl } from '../config/sgi.js'
 // Misma imagen que usa el juego en su metaetiqueta og:image.
 import imgVendedores from '../../juegos_virales/vendedores-capital/assets/og/og-vendedores-capital.png'
 
-const items = [
+// Juego viral: siempre se muestra (no depende del SGI).
+const juegos = [
   {
+    id: 'vendedores-capital',
     nombre: 'Vendedores Capital 2D',
     resumen: 'Minijuego de vista cenital: vendé tu mercadería por las calles de Buenos Aires sin que te detengan. Una parodia para sensibilizar sobre la realidad de la venta callejera.',
     url: '/juegos_virales/vendedores-capital/',
     imagen: imgVendedores,
     accion: 'Jugar',
   },
-  {
-    nombre: 'Grupo Fotográfico Centro',
-    resumen: 'Desarrollé un Sistema de Gestión de Concursos Fotográficos para El GFC (Grupo Fotográfico Centro) que agrupa desde el año 1967 a los fotoclubes del centro este de la provincia de Buenos Aires pertenecientes a la F.A.F (Federación Argentina de Fotografía). Las ciudades que se encuentran representadas actualmente son: Balcarce, Benito Juarez, Necochea y Olavarria. Cuenta como objetivo la promoción de la actividad fotográfica en el ámbito fotoclubista y el aprendizaje continuo.',
-    url: 'https://www.grupofotograficocentro.com/',
-    imagen: '/img/proyectos/grupo-fotografico-centro.png',
-    accion: 'Visitar',
-  },
-  {
-    nombre: 'Buscador e Histórico de Precios de Tandil',
-    resumen: 'Desarrollé un sistema de control de scrapers para la obtención de precios de diversas fuentes, registrando datos de más de 40 comercios y realizando seguimiento de más de 30 mil precios de diversos tipos de artículos. Implementé la funcionalidad de búsqueda de precios y la posibilidad de visualizar su evolución a lo largo del tiempo.',
-    url: 'https://precios.greenborn.com.ar/',
-    imagen: '/img/proyectos/precios-tandil.png',
-    accion: 'Visitar',
-  },
 ]
+
+// Proyectos publicados desde SGI (/api/public/proyectos). Si la API no responde,
+// la grilla muestra solo el juego.
+const URL_PROYECTOS_API = sgiUrl('/api/public/proyectos')
+const items = ref([...juegos])
+
+// Miniatura de al menos 640px de ancho; si no hay, la más grande disponible.
+function imagenDe(proyecto) {
+  const mini = [...(proyecto.imagen_miniaturas || [])].sort((a, b) => a.w - b.w)
+  return mini.find((m) => m.w >= 640)?.url || mini[mini.length - 1]?.url || proyecto.imagen_url || null
+}
+
+function desdeApi(proyecto) {
+  return {
+    id: `sgi-${proyecto.slug}`,
+    nombre: proyecto.nombre,
+    resumen: proyecto.descripcion_publica || '',
+    url: proyecto.url_sitio || '#seccion-contacto',
+    imagen: imagenDe(proyecto),
+    accion: 'Visitar',
+  }
+}
+
+onMounted(async () => {
+  if (!URL_PROYECTOS_API) return
+  try {
+    const res = await fetch(URL_PROYECTOS_API)
+    if (!res.ok) return
+    const json = await res.json()
+    if (!json.status || !Array.isArray(json.data)) return
+    items.value = [...juegos, ...json.data.map(desdeApi)]
+  } catch (err) {
+    // Sin red o API caída: se mantiene solo el juego.
+  }
+})
 </script>
 
 <style scoped>
@@ -109,6 +134,7 @@ const items = [
 
 .juego-resumen {
   flex: 1;
+  white-space: pre-line;
   color: var(--text-gray);
   font-size: var(--fs-sm);
   line-height: 1.65;
