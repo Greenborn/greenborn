@@ -3,7 +3,7 @@
   <div class="container-modern">
 
     <div class="section-header">
-      <p class="section-eyebrow">Demos y proyectos</p>
+      <p class="section-eyebrow">Demos y Experiencia</p>
       <h2 class="section-title">Probá nuestras <em>demos</em> y proyectos</h2>
       <p class="section-subtitle">Proyectos jugables que podés probar directamente en el navegador, y trabajos reales que hemos desarrollado.</p>
     </div>

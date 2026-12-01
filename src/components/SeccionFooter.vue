@@ -11,7 +11,7 @@
           <p class="brand-tagline">Software en Crecimiento</p>
         </div>
         <p class="footer-description">
-          Desarrollamos soluciones de software libre que transforman ideas en realidad digital.
+          Una idea pequeña puede crecer con ambición y metas claras, puliendo cada detalle con el poder de la IA.
           Especialistas en desarrollo web, aplicaciones multiplataforma y soluciones personalizadas.
         </p>
       </div>

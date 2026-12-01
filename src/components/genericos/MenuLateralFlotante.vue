@@ -82,7 +82,7 @@ const enlaces = ref([
   // Portfolio oculto temporalmente (la sección está comentada en App.vue).
   // Si no se quita, al hacer scroll se accede a element.offsetTop con element null.
   // { label: 'Portfolio', active: false, section_id: "seccion-portfolio", element: null },
-  { label: 'Demos', active: false, section_id: "seccion-demos", element: null },
+  { label: 'Demos y Experiencia', active: false, section_id: "seccion-demos", element: null },
   { label: 'Tecnologías', active: false, section_id: "seccion-tecnologias", element: null },
   { label: 'Componentes', active: false, section_id: "seccion-componentes", element: null },
   { label: 'Contacto', active: false, section_id: "seccion-contacto", element: null },

@@ -27,8 +27,8 @@
             </div>
 
             <p class="tagline-text">
-              Desarrollamos soluciones de software libre que transforman
-              ideas en realidad digital.
+              Una idea pequeña puede crecer con ambición y metas claras,
+              puliendo cada detalle con el poder de la IA.
             </p>
 
             <div class="cta-section">
