@@ -88,17 +88,13 @@ onMounted(async () => {
   gap: var(--sp-4);
 }
 
-/* 1 columna en móvil, 2 en tablet, 3 y 4 en escritorio según el ancho. */
+/* 1 columna en móvil, 2 en tablet, 3 en escritorio según el ancho. */
 @media (min-width: 640px) {
   .juegos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 960px) {
   .juegos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1280px) {
-  .juegos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .juego-card {
