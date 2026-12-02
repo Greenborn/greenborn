@@ -84,9 +84,21 @@ onMounted(async () => {
 <style scoped>
 .juegos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 560px));
-  justify-content: center;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: var(--sp-4);
+}
+
+/* 1 columna en móvil, 2 en tablet, 3 y 4 en escritorio según el ancho. */
+@media (min-width: 640px) {
+  .juegos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .juegos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+  .juegos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .juego-card {
