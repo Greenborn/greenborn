@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Greenborn Google Conector | Greenborn</title>
+  <link rel="icon" href="./logo300x300.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./nexo-google.css">
+</head>
+<body>
+  <a class="sr-only sr-only-focusable btn-modern" href="#contenido">Saltar al contenido</a>
+  <header class="header bg-gradient-primary py-4 mb-4">
+    <div class="container-modern d-flex justify-content-between align-items-center">
+      <h1 class="mb-0 animate-fade-in">Greenborn Google Conector</h1>
+      <nav aria-label="Navegación del conector">
+        <a href="index.html" class="btn-modern mx-1">Inicio</a>
+        <a href="nexo-google-privacidad.html" class="btn-modern mx-1">Privacidad</a>
+        <a href="nexo-google-condiciones.html" class="btn-modern mx-1">Condiciones</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="main-content container-modern animate-fade-in">
+    <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
+      <h2 class="mb-3">¿Qué es?</h2>
+      <p>Greenborn Google Conector es una herramienta de Greenborn que permite a las aplicaciones de Greenborn trabajar con Google Sheets, borradores de Gmail, Google Calendar y Google Drive, siempre con la autorización del usuario.</p>
+      <p>La conexión es voluntaria: el usuario elige qué cuenta conectar y puede desconectarla en cualquier momento.</p>
+      <p class="mb-0">Greenborn Google Conector no está afiliado, avalado ni patrocinado por Google.</p>
+    </section>
+
+    <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
+      <h2 class="mb-3">Permisos que solicita</h2>
+      <p>Greenborn Google Conector no pide todos los permisos al conectar la cuenta. Cada permiso se solicita solo cuando una aplicación de Greenborn necesita ese servicio para una función concreta, y se usa únicamente para esa función:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-permisos">
+          <thead>
+            <tr>
+              <th scope="col">Permiso (alcance)</th>
+              <th scope="col">Descripción del permiso</th>
+              <th scope="col">Uso dentro de la app</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/drive.file</code></td>
+              <td data-label="Descripción del permiso">Ver, editar, crear y borrar solo los archivos específicos de Google Drive que usas con esta app.</td>
+              <td data-label="Uso dentro de la app">Crear archivos nuevos y abrir o modificar únicamente los archivos que el usuario elige para usar con la app.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/drive.item.collaboration.readonly</code></td>
+              <td data-label="Descripción del permiso">Ver y descargar carpetas específicas y otros elementos de Google Drive que tú y las personas con acceso usan con esta app, incluido su contenido.</td>
+              <td data-label="Uso dentro de la app">Leer las carpetas y elementos que el usuario indique. Con este permiso la app no modifica ni borra nada.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/gmail.drafts.create</code></td>
+              <td data-label="Descripción del permiso">Redactar nuevos borradores de correos electrónicos.</td>
+              <td data-label="Uso dentro de la app">Crear borradores en la cuenta del usuario, que los revisa y envía por sus propios medios. La app no lee la bandeja de entrada ni envía correos.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/spreadsheets</code></td>
+              <td data-label="Descripción del permiso">Ver, editar, crear y borrar todos tus archivos de Hojas de Cálculo de Google.</td>
+              <td data-label="Uso dentro de la app">Leer y escribir las planillas que el usuario seleccione para usar con las aplicaciones de Greenborn.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/calendar.events</code></td>
+              <td data-label="Descripción del permiso">Ver y editar eventos en tus calendarios.</td>
+              <td data-label="Uso dentro de la app">Consultar, crear y modificar eventos del calendario que el usuario indique.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cuando una aplicación necesita un servicio nuevo, Google muestra su pantalla de consentimiento solo para ese permiso. Podés aceptarlo o no; si no lo aceptás, esa función no estará disponible, pero el resto del servicio sigue funcionando.</p>
+      <p class="mb-0">Puedes revisar o revocar cualquier permiso en cualquier momento desde la <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">configuración de permisos de tu cuenta de Google</a>.</p>
+    </section>
+
+    <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
+      <h2 class="mb-3">Estado</h2>
+      <p class="mb-0">La conexión con Google todavía no está disponible. Esta página se actualizará cuando el servicio esté operativo.</p>
+    </section>
+
+    <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
+      <h2 class="mb-3">Documentos legales</h2>
+      <p>Antes de conectar tu cuenta, lee la <a href="nexo-google-privacidad.html">Política de Privacidad de Greenborn Google Conector</a> y las <a href="nexo-google-condiciones.html">Condiciones de Uso de Greenborn Google Conector</a>.</p>
+      <p class="mb-0">Contacto: <a href="mailto:info@greenborn.com">info@greenborn.com</a></p>
+    </section>
+  </main>
+  <footer class="footer bg-gradient-dark py-4 mt-5">
+    <div class="container-modern text-center">
+      <p class="mb-0">&copy; <span class="js-year">2026</span> Greenborn. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+</body>
+</html>

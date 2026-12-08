@@ -1,0 +1,29 @@
+/* Ajustes locales de las páginas del conector (sobre style.css y Bootstrap) */
+.header .container-modern { flex-wrap: wrap; gap: .75rem; }
+.header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 700; color: var(--text-light); }
+.header nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.header nav .btn-modern { margin: 0 !important; padding: .6rem 1.25rem; border: 2px solid transparent; }
+.main-content { max-width: 960px; }
+.main-content .seccion h2 { font-size: 1.4rem; font-weight: 600; color: var(--primary-green); }
+.main-content .seccion p, .main-content .seccion li { line-height: 1.7; color: #e8e8e8; }
+.main-content .seccion li { margin-bottom: .4rem; }
+.main-content .seccion ul { padding-left: 1.25rem; list-style: revert; }
+.main-content a { color: var(--accent-green); text-decoration: underline; text-underline-offset: 2px; }
+.main-content a:hover { color: var(--text-light); }
+.main-content code { color: var(--accent-green); background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 4px; word-break: break-all; }
+.main-content .seccion { scroll-margin-top: 1rem; }
+.meta-actualizacion { color: var(--text-gray); font-size: .95rem; }
+.indice { list-style: none; padding: 0; margin: 0; columns: 2 280px; column-gap: 2rem; }
+.indice li { margin-bottom: .35rem; break-inside: avoid; }
+a:focus-visible, .btn-modern:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; border-radius: 6px; }
+.btn-modern:focus-visible { border-radius: 50px; }
+.table-permisos { color: var(--text-light); margin-bottom: 0; }
+.table-permisos th { color: var(--primary-green); border-top: 0; border-bottom: 2px solid var(--border-light); white-space: nowrap; }
+.table-permisos td { border-top: 1px solid var(--border-light); vertical-align: top; padding: .85rem .75rem; }
+@media (max-width: 767.98px) {
+  .table-permisos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-permisos, .table-permisos tbody, .table-permisos tr, .table-permisos td { display: block; width: 100%; }
+  .table-permisos tr { border: 1px solid var(--border-light); border-radius: 8px; padding: .5rem .75rem; margin-bottom: .75rem; background: rgba(255,255,255,.03); }
+  .table-permisos td { border: 0; padding: .4rem 0; }
+  .table-permisos td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-gray); }
+}
