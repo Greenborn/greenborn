@@ -9,6 +9,9 @@
       <button type="button" class="demo-more" @click="abierto = true">
         Ver detalle <span aria-hidden="true">→</span>
       </button>
+      <a v-if="data.enlace" :href="data.enlace" class="demo-more">
+        Ver página <span aria-hidden="true">→</span>
+      </a>
     </div>
 
     <Teleport to="body">

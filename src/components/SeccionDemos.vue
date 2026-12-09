@@ -76,7 +76,8 @@ onMounted(async () => {
     if (!json.status || !Array.isArray(json.data)) return
     items.value = [...juegos, ...json.data.map(desdeApi)]
   } catch (err) {
-    // Sin red o API caída: se mantiene solo el juego.
+    // Sin red o API caída: se mantiene solo el juego. El error se registra igualmente.
+    console.log('[SeccionDemos] No se pudieron cargar los proyectos del SGI:', err)
   }
 })
 </script>

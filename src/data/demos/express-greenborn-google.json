@@ -1,0 +1,33 @@
+{
+  "slug": "express-greenborn-google",
+  "nombre": "Conector Gestion de Google",
+  "paquete": "@greenborn/express-greenborn-google",
+  "version": "0.3.0",
+  "categoria": "Backend Node",
+  "resumen": "Conecta cuentas de Google con aplicaciones de Greenborn para trabajar con Gmail, Google Sheets, Google Drive y Google Calendar, siempre con autorización del usuario.",
+  "enlace": "nexo-google.html",
+  "detalle": {
+    "descripcion": "Conector Gestion de Google es un paquete para Node.js y Express que permite a las aplicaciones de Greenborn trabajar con los servicios de Google, con la autorización expresa de cada usuario. Maneja el inicio de sesión con OAuth 2.0, guarda los tokens cifrados y pide cada permiso solo cuando la función lo necesita (pedido incremental).",
+    "caracteristicas": [
+      "Envío de notificaciones por Gmail y creación de borradores",
+      "Lectura y escritura de planillas de Google Sheets",
+      "Gestión de archivos de Google Drive creados por la app",
+      "Calendarios propios de la app y gestión de sus eventos en Google Calendar",
+      "Pedido incremental de permisos, solo cuando una función lo requiere",
+      "Tokens cifrados y revocación de la conexión desde la aplicación"
+    ],
+    "casos_uso": [
+      "Avisar por correo a los usuarios de un sistema interno cuando ocurre una acción",
+      "Generar borradores de correo desde una aplicación de gestión",
+      "Sincronizar datos con planillas de Google Sheets",
+      "Crear eventos en un calendario propio de la aplicación"
+    ],
+    "tecnologias": [
+      "Node.js",
+      "Express",
+      "OAuth 2.0",
+      "Google APIs",
+      "Knex / SQLite"
+    ]
+  }
+}
