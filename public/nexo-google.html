@@ -29,7 +29,7 @@
   <main id="contenido" class="main-content container-modern animate-fade-in">
     <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
       <h2 class="mb-3">¿Qué es?</h2>
-      <p>Greenborn Google Conector es una herramienta de Greenborn que permite a las aplicaciones de Greenborn trabajar con Google Sheets, borradores de Gmail, Google Calendar y Google Drive, siempre con la autorización del usuario.</p>
+      <p>Greenborn Google Conector es una herramienta de Greenborn que permite a las aplicaciones de Greenborn trabajar con Google Sheets, enviar correos y crear borradores desde Gmail, gestionar eventos en calendarios creados por la app en Google Calendar (función pendiente de implementación) y trabajar con archivos de Google Drive, siempre con la autorización del usuario.</p>
       <p>La conexión es voluntaria: el usuario elige qué cuenta conectar y puede desconectarla en cualquier momento.</p>
       <p class="mb-0">Greenborn Google Conector no está afiliado, avalado ni patrocinado por Google.</p>
     </section>
@@ -48,33 +48,51 @@
           </thead>
           <tbody>
             <tr>
+              <td data-label="Permiso (alcance)"><code>openid</code></td>
+              <td data-label="Descripción del permiso">Confirmar la identidad de la cuenta de Google que inicia la conexión.</td>
+              <td data-label="Uso dentro de la app">Identificar la cuenta de Google conectada dentro de las aplicaciones de Greenborn.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>email</code></td>
+              <td data-label="Descripción del permiso">Ver la dirección de correo electrónico asociada a la cuenta.</td>
+              <td data-label="Uso dentro de la app">Asociar la cuenta conectada a su dirección de correo.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/gmail.send</code></td>
+              <td data-label="Descripción del permiso">Enviar correos electrónicos desde tu cuenta de Gmail. <em>Permiso sensible.</em></td>
+              <td data-label="Uso dentro de la app">Enviar correos desde la cuenta del usuario cuando una función de la app lo requiere. Con este permiso la app solo puede enviar: no puede leer la bandeja de entrada ni borradores.</td>
+            </tr>
+            <tr>
+              <td data-label="Permiso (alcance)"><code>.../auth/gmail.drafts.create</code></td>
+              <td data-label="Descripción del permiso">Crear borradores de correo. <em>Clasificación pendiente de confirmar.</em></td>
+              <td data-label="Uso dentro de la app">Crear borradores de correo en la cuenta del usuario cuando una función de la app lo requiere. La app no actualiza ni borra borradores.</td>
+            </tr>
+            <tr>
               <td data-label="Permiso (alcance)"><code>.../auth/drive.file</code></td>
               <td data-label="Descripción del permiso">Ver, editar, crear y borrar solo los archivos específicos de Google Drive que usas con esta app.</td>
               <td data-label="Uso dentro de la app">Crear archivos nuevos y abrir o modificar únicamente los archivos que el usuario elige para usar con la app.</td>
             </tr>
             <tr>
-              <td data-label="Permiso (alcance)"><code>.../auth/drive.item.collaboration.readonly</code></td>
-              <td data-label="Descripción del permiso">Ver y descargar carpetas específicas y otros elementos de Google Drive que tú y las personas con acceso usan con esta app, incluido su contenido.</td>
-              <td data-label="Uso dentro de la app">Leer las carpetas y elementos que el usuario indique. Con este permiso la app no modifica ni borra nada.</td>
-            </tr>
-            <tr>
-              <td data-label="Permiso (alcance)"><code>.../auth/gmail.drafts.create</code></td>
-              <td data-label="Descripción del permiso">Redactar nuevos borradores de correos electrónicos.</td>
-              <td data-label="Uso dentro de la app">Crear borradores en la cuenta del usuario, que los revisa y envía por sus propios medios. La app no lee la bandeja de entrada ni envía correos.</td>
-            </tr>
-            <tr>
               <td data-label="Permiso (alcance)"><code>.../auth/spreadsheets</code></td>
-              <td data-label="Descripción del permiso">Ver, editar, crear y borrar todos tus archivos de Hojas de Cálculo de Google.</td>
+              <td data-label="Descripción del permiso">Ver, editar, crear y borrar todos tus archivos de Hojas de Cálculo de Google. <em>Permiso sensible.</em></td>
               <td data-label="Uso dentro de la app">Leer y escribir las planillas que el usuario seleccione para usar con las aplicaciones de Greenborn.</td>
             </tr>
             <tr>
-              <td data-label="Permiso (alcance)"><code>.../auth/calendar.events</code></td>
-              <td data-label="Descripción del permiso">Ver y editar eventos en tus calendarios.</td>
-              <td data-label="Uso dentro de la app">Consultar, crear y modificar eventos del calendario que el usuario indique.</td>
+              <td data-label="Permiso (alcance)"><code>.../auth/calendar.app.created</code></td>
+              <td data-label="Descripción del permiso">Crear calendarios secundarios y gestionar eventos en ellos. <em>Clasificación pendiente de confirmar.</em></td>
+              <td data-label="Uso dentro de la app">Crear un calendario de la app y gestionar sus eventos. <em>Función pendiente de implementación; el permiso aún no está implementado en el paquete.</em></td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p><strong>Clasificación de los permisos:</strong></p>
+      <ul>
+        <li><strong>Sensibles:</strong> <code>gmail.send</code> y <code>spreadsheets</code>. Requieren la verificación de la aplicación por parte de Google. Estado de la verificación: <em>pendiente</em> (por confirmar).</li>
+        <li><strong>Restringidos:</strong> ninguno. Ningún permiso que usa la aplicación es restringido.</li>
+        <li><strong>No sensibles:</strong> <code>openid</code>, <code>email</code> y <code>drive.file</code>.</li>
+        <li><strong>Clasificación pendiente de confirmar:</strong> <code>gmail.drafts.create</code> y <code>calendar.app.created</code>.</li>
+      </ul>
+      <p>Los permisos <code>gmail.compose</code>, <code>gmail.modify</code>, <code>drive.item.collaboration.readonly</code> y los permisos de Google Calendar distintos de <code>calendar.app.created</code> fueron eliminados de la configuración de la aplicación y ya no se solicitan. El permiso <code>gmail.drafts.create</code> se mantiene únicamente para crear borradores de correo.</p>
       <p>Cuando una aplicación necesita un servicio nuevo, Google muestra su pantalla de consentimiento solo para ese permiso. Podés aceptarlo o no; si no lo aceptás, esa función no estará disponible, pero el resto del servicio sigue funcionando.</p>
       <p class="mb-0">Puedes revisar o revocar cualquier permiso en cualquier momento desde la <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">configuración de permisos de tu cuenta de Google</a>.</p>
     </section>
@@ -87,7 +105,7 @@
     <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
       <h2 class="mb-3">Documentos legales</h2>
       <p>Antes de conectar tu cuenta, lee la <a href="nexo-google-privacidad.html">Política de Privacidad de Greenborn Google Conector</a> y las <a href="nexo-google-condiciones.html">Condiciones de Uso de Greenborn Google Conector</a>.</p>
-      <p class="mb-0">Contacto: <a href="mailto:info@greenborn.com">info@greenborn.com</a></p>
+      <p class="mb-0">Contacto: <a href="mailto:info@greenborn.com">info@greenborn.com</a> <em>(pendiente de confirmar)</em></p>
     </section>
   </main>
   <footer class="footer bg-gradient-dark py-4 mt-5">

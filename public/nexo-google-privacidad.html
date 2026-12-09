@@ -52,33 +52,36 @@
 
     <section id="sec-2" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-2">
       <h2 id="h-2" class="mb-3">2. Responsable del tratamiento</h2>
-      <p>Greenborn, con domicilio en Argentina, es responsable del tratamiento. Contacto: <a href="mailto:info@greenborn.com">info@greenborn.com</a>.</p>
+      <p>Greenborn, con domicilio en Argentina <em>(pendiente de confirmar)</em>, es responsable del tratamiento <em>(pendiente de confirmar)</em>. Contacto: <a href="mailto:info@greenborn.com">info@greenborn.com</a> <em>(pendiente de confirmar)</em>.</p>
     </section>
 
     <section id="sec-3" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-3">
       <h2 id="h-3" class="mb-3">3. Datos a los que accedemos</h2>
       <p>Cada aplicación de Greenborn accede solo a los servicios y datos que necesita para la función que solicitás, y únicamente después de que autorices ese permiso específico en la pantalla de consentimiento de Google. Los servicios posibles son:</p>
       <ul>
-        <li><strong>Google Drive (<code>drive.file</code>):</strong> los archivos que creas o abres mediante la app.</li>
-        <li><strong>Google Drive (<code>drive.item.collaboration.readonly</code>):</strong> las carpetas y elementos que indiques, incluido su contenido, solo para lectura.</li>
-        <li><strong>Gmail (<code>gmail.drafts.create</code>):</strong> la creación de borradores. La app no lee tu bandeja de entrada y no envía correos.</li>
-        <li><strong>Google Sheets (<code>spreadsheets</code>):</strong> el contenido de las planillas que selecciones.</li>
-        <li><strong>Google Calendar (<code>calendar.events</code>):</strong> los eventos de los calendarios que indiques.</li>
+        <li><strong>Identidad (<code>openid</code> y <code>email</code>):</strong> el identificador y la dirección de correo de la cuenta de Google conectada, usados para asociar la conexión con tu usuario.</li>
+        <li><strong>Gmail (<code>gmail.send</code>):</strong> enviar correos en tu nombre cuando una función de la app lo requiere. Este permiso es sensible. La app no lee tu bandeja de entrada ni gestiona borradores con este permiso.</li>
+        <li><strong>Gmail (<code>gmail.drafts.create</code>):</strong> crear borradores de correo en tu cuenta cuando una función de la app lo requiere. La app no actualiza ni borra borradores con este permiso. Clasificación del permiso: <em>pendiente de confirmar</em>.</li>
+        <li><strong>Google Drive (<code>drive.file</code>):</strong> solo los archivos que la app crea o abre.</li>
+        <li><strong>Google Sheets (<code>spreadsheets</code>):</strong> ver, editar, crear y borrar las hojas de cálculo que uses con la app. Este permiso es sensible.</li>
+        <li><strong>Google Calendar (<code>calendar.app.created</code>):</strong> crear calendarios secundarios y gestionar los eventos de esos calendarios. <em>Pendiente:</em> este permiso se incorpora solo si la función está implementada, y su clasificación está pendiente de confirmar.</li>
         <li><strong>Identificador de la conexión:</strong> un identificador de tu cuenta de Google, usado únicamente para asociar la conexión con tu usuario.</li>
         <li><strong>Tokens de acceso y actualización:</strong> credenciales que Google entrega para mantener la conexión activa.</li>
       </ul>
+      <p>La aplicación no solicita permisos restringidos. No se solicitan permisos para leer la bandeja de entrada de Gmail, ni permisos de Calendar distintos de <code>calendar.app.created</code>, ni acceso a todos los archivos de Drive.</p>
     </section>
 
     <section id="sec-4" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-4">
       <h2 id="h-4" class="mb-3">4. Para qué usamos los datos</h2>
       <p>Usamos los datos exclusivamente para:</p>
       <ul>
-        <li>Leer, mostrar, modificar y guardar las planillas, eventos y archivos que tú solicitas.</li>
-        <li>Crear borradores de correo que tú revisas y envías por tus propios medios.</li>
+        <li>Leer, mostrar, modificar, crear y borrar las hojas de cálculo, los archivos de Drive y los eventos de calendario que tú solicitas (función pendiente de implementación).</li>
+        <li>Enviar correos desde tu cuenta de Gmail cuando una función de la app lo requiere.</li>
+        <li>Crear borradores de correo en tu cuenta cuando una función de la app lo requiere.</li>
         <li>Mantener la conexión y permitirte revocarla.</li>
       </ul>
       <p>Los datos obtenidos de un servicio se usan solo en la función de la aplicación que los solicitó. Si una aplicación de Greenborn comparte datos con otra, es únicamente para completar esa misma función, con tu autorización.</p>
-      <p>No usamos los datos de Google para publicidad ni perfilado, no los vendemos, y no los utilizamos para entrenar modelos de inteligencia artificial o aprendizaje automático de uso general.</p>
+      <p>No usamos los datos de Google para publicidad ni perfilado, no los vendemos, y no los utilizamos para entrenar modelos de inteligencia artificial o aprendizaje automático de uso general <em>(pendiente de confirmar)</em>.</p>
     </section>
 
     <section id="sec-5" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-5">
@@ -86,7 +89,7 @@
       <ul>
         <li><strong>Tokens y identificador de la conexión:</strong> se conservan mientras la conexión esté activa. Se eliminan al desconectar la cuenta o al solicitar la eliminación de datos.</li>
         <li><strong>Contenido de planillas, eventos, archivos y borradores:</strong> no se guarda de forma permanente. Se procesa en el momento para responder a la acción solicitada por el usuario.</li>
-        <li><strong>Registros técnicos sin contenido</strong> (por ejemplo, errores y eventos de seguridad): se conservan hasta 30 días.</li>
+        <li><strong>Registros técnicos sin contenido</strong> (por ejemplo, errores y eventos de seguridad): se conservan hasta 30 días <em>(pendiente de confirmar)</em>.</li>
       </ul>
       <p>Los tokens se almacenan cifrados en el servidor y nunca se envían al navegador. Toda la comunicación se realiza mediante conexiones HTTPS.</p>
     </section>
@@ -94,7 +97,7 @@
     <section id="sec-6" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-6">
       <h2 id="h-6" class="mb-3">6. Compartir datos con terceros</h2>
       <p>No vendemos, alquilamos ni cedemos los datos obtenidos de Google. Solo compartimos información con proveedores de infraestructura que necesitamos para operar el servicio, bajo acuerdos de confidencialidad, o cuando la ley nos obligue.</p>
-      <p>Ninguna persona del equipo de Greenborn accede al contenido de tus datos de Google, salvo con tu consentimiento expreso, para investigar un incidente de seguridad o abuso, o por obligación legal.</p>
+      <p>Ninguna persona del equipo de Greenborn accede al contenido de tus datos de Google, salvo con tu consentimiento expreso, para investigar un incidente de seguridad o abuso, o por obligación legal <em>(pendiente de confirmar)</em>.</p>
     </section>
 
     <section id="sec-7" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-7">
@@ -111,7 +114,7 @@
 
     <section id="sec-9" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-9">
       <h2 id="h-9" class="mb-3">9. Cómo solicitar la eliminación de tus datos</h2>
-      <p>Escribe a <a href="mailto:info@greenborn.com">info@greenborn.com</a> desde el correo asociado a tu cuenta de Google, con el asunto <strong>"Eliminar datos Greenborn Google Conector"</strong>. Eliminaremos los tokens, el identificador de la conexión y cualquier otro dato de tu cuenta en un plazo máximo de 30 días, y te confirmaremos por correo cuando esté completado. Los registros técnicos se eliminan según el plazo indicado en la sección 5.</p>
+      <p>Escribe a <a href="mailto:info@greenborn.com">info@greenborn.com</a> <em>(pendiente de confirmar)</em> desde el correo asociado a tu cuenta de Google, con el asunto <strong>"Eliminar datos Greenborn Google Conector"</strong>. Eliminaremos los tokens, el identificador de la conexión y cualquier otro dato de tu cuenta en un plazo máximo de 30 días <em>(pendiente de confirmar)</em>, y te confirmaremos por correo cuando esté completado <em>(pendiente de confirmar)</em>. Los registros técnicos se eliminan según el plazo indicado en la sección 5.</p>
     </section>
 
     <section id="sec-10" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-10">

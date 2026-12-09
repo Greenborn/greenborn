@@ -49,7 +49,7 @@
 
     <section id="sec-1" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-1">
       <h2 id="h-1" class="mb-3">1. Objeto</h2>
-      <p>Estas condiciones regulan el uso de Greenborn Google Conector, herramienta de Greenborn que permite a las aplicaciones de Greenborn trabajar con Google Sheets, borradores de Gmail, Google Calendar y Google Drive. Al conectar tu cuenta aceptas estas condiciones y la <a href="nexo-google-privacidad.html">Política de Privacidad de Greenborn Google Conector</a>.</p>
+      <p>Estas condiciones regulan el uso de Greenborn Google Conector, herramienta de Greenborn que permite a las aplicaciones de Greenborn trabajar con Google Sheets, enviar correos y crear borradores en Gmail, gestionar eventos en calendarios creados por la app en Google Calendar (función pendiente de implementación) y trabajar con archivos de Google Drive. Al conectar tu cuenta aceptas estas condiciones y la <a href="nexo-google-privacidad.html">Política de Privacidad de Greenborn Google Conector</a>.</p>
     </section>
 
     <section id="sec-2" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-2">
@@ -60,6 +60,16 @@
     <section id="sec-3" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-3">
       <h2 id="h-3" class="mb-3">3. Permisos y alcance</h2>
       <p>El servicio solicita cada permiso de forma incremental, solo cuando una aplicación de Greenborn lo necesita, y lo usa únicamente para la función indicada en la página <a href="nexo-google.html">Greenborn Google Conector</a>. Si no otorgas un permiso, las funciones que lo requieran no estarán disponibles.</p>
+      <p>Los permisos (alcances) que puede solicitar el servicio son:</p>
+      <ul>
+        <li><code>openid</code> y <code>email</code>: identificar la cuenta de Google conectada y su dirección de correo.</li>
+        <li><code>https://www.googleapis.com/auth/gmail.send</code>: enviar correos en tu nombre cuando una función lo requiere (permiso sensible; no lee la bandeja de entrada ni gestiona borradores).</li>
+        <li><code>https://www.googleapis.com/auth/gmail.drafts.create</code>: crear borradores de correo en tu cuenta cuando una función lo requiere (la app no actualiza ni borra borradores; clasificación pendiente de confirmar).</li>
+        <li><code>https://www.googleapis.com/auth/drive.file</code>: solo los archivos que la app crea o abre.</li>
+        <li><code>https://www.googleapis.com/auth/spreadsheets</code>: ver, editar, crear y borrar hojas de cálculo (permiso sensible).</li>
+        <li><code>https://www.googleapis.com/auth/calendar.app.created</code>: crear calendarios secundarios y gestionar eventos en ellos (pendiente de implementación y de confirmar su clasificación).</li>
+      </ul>
+      <p>La aplicación no solicita permisos restringidos.</p>
     </section>
 
     <section id="sec-4" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-4">
@@ -75,7 +85,7 @@
 
     <section id="sec-5" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-5">
       <h2 id="h-5" class="mb-3">5. Responsabilidad sobre tu contenido</h2>
-      <p>Eres responsable del contenido de tus planillas, eventos, archivos y borradores, y de revisar los borradores de correo antes de enviarlos. Greenborn Google Conector no envía correos electrónicos en tu nombre.</p>
+      <p>Eres responsable del contenido de tus planillas, eventos, archivos, borradores y correos enviados. Greenborn Google Conector envía correos desde tu cuenta de Gmail solo cuando una función de la app lo requiere, y te recomendamos revisar los borradores antes de enviarlos.</p>
     </section>
 
     <section id="sec-6" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-6">
@@ -110,12 +120,12 @@
 
     <section id="sec-12" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-12">
       <h2 id="h-12" class="mb-3">12. Legislación y jurisdicción</h2>
-      <p>Estas condiciones se rigen por la legislación argentina. Para cualquier controversia, las partes se someten a la jurisdicción de los tribunales competentes de Argentina.</p>
+      <p>Estas condiciones se rigen por la legislación argentina. Para cualquier controversia, las partes se someten a la jurisdicción de los tribunales competentes de Argentina <em>(pendiente de confirmar)</em>.</p>
     </section>
 
     <section id="sec-13" class="seccion bg-gradient-card rounded shadow mb-4 p-4" aria-labelledby="h-13">
       <h2 id="h-13" class="mb-3">13. Contacto</h2>
-      <p>Consultas: <a href="mailto:info@greenborn.com">info@greenborn.com</a>.</p>
+      <p>Consultas: <a href="mailto:info@greenborn.com">info@greenborn.com</a> <em>(pendiente de confirmar)</em>.</p>
     </section>
   </main>
   <footer class="footer bg-gradient-dark py-4 mt-5">
