@@ -64,7 +64,7 @@
             </tr>
             <tr>
               <td data-label="Permiso (alcance)"><code>.../auth/gmail.drafts.create</code></td>
-              <td data-label="Descripción del permiso">Crear borradores de correo. <em>Clasificación pendiente de confirmar.</em></td>
+              <td data-label="Descripción del permiso">Crear borradores de correo.</td>
               <td data-label="Uso dentro de la app">Crear borradores de correo en la cuenta del usuario cuando una función de la app lo requiere. La app no actualiza ni borra borradores.</td>
             </tr>
             <tr>
@@ -79,7 +79,7 @@
             </tr>
             <tr>
               <td data-label="Permiso (alcance)"><code>.../auth/calendar.app.created</code></td>
-              <td data-label="Descripción del permiso">Crear calendarios propios de la app y gestionar sus eventos. <em>Clasificación pendiente de confirmar.</em></td>
+              <td data-label="Descripción del permiso">Crear calendarios propios de la app y gestionar sus eventos.</td>
               <td data-label="Uso dentro de la app">Crear un calendario propio de la app y crear, modificar, listar y borrar sus eventos. No accede a otros calendarios del usuario.</td>
             </tr>
           </tbody>
@@ -90,16 +90,11 @@
         <li><strong>Sensibles:</strong> <code>gmail.send</code> y <code>spreadsheets</code>. Requieren la verificación de la aplicación por parte de Google.</li>
         <li><strong>Restringidos:</strong> ninguno. Ningún permiso que usa la aplicación es restringido.</li>
         <li><strong>No sensibles:</strong> <code>openid</code>, <code>email</code> y <code>drive.file</code>.</li>
-        <li><strong>Clasificación pendiente de confirmar:</strong> <code>gmail.drafts.create</code> y <code>calendar.app.created</code>.</li>
       </ul>
       <p>Los permisos <code>gmail.compose</code>, <code>gmail.modify</code>, <code>drive.item.collaboration.readonly</code> y los permisos de Google Calendar distintos de <code>calendar.app.created</code> fueron eliminados de la configuración de la aplicación y ya no se solicitan. El permiso <code>gmail.drafts.create</code> se mantiene únicamente para crear borradores de correo.</p>
+      <p>Los permisos sensibles <code>gmail.send</code> y <code>spreadsheets</code> se solicitan solo si es necesario: cuando se integra un sistema interno de Greenborn, contratado por el cliente, que usa esos servicios. Forma parte de la política de pedido de permisos incremental.</p>
       <p>Cuando una aplicación necesita un servicio nuevo, Google muestra su pantalla de consentimiento solo para ese permiso. Podés aceptarlo o no; si no lo aceptás, esa función no estará disponible, pero el resto del servicio sigue funcionando.</p>
       <p class="mb-0">Puedes revisar o revocar cualquier permiso en cualquier momento desde la <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">configuración de permisos de tu cuenta de Google</a>.</p>
-    </section>
-
-    <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
-      <h2 class="mb-3">Estado</h2>
-      <p class="mb-0">La conexión con Google todavía no está disponible. Esta página se actualizará cuando el servicio esté operativo.</p>
     </section>
 
     <section class="seccion bg-gradient-card rounded shadow mb-4 p-4">
